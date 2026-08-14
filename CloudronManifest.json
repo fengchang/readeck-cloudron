@@ -1,0 +1,31 @@
+{
+  "id": "org.readeck.cloudronapp",
+  "manifestVersion": 2,
+  "title": "Readeck",
+  "tagline": "Save the web, read it later",
+  "author": "Olivier Meunier <olivier@readeck.com>",
+  "packagerName": "fengchang",
+  "packagerUrl": "https://github.com/fengchang/readeck-cloudron",
+  "contactEmail": "hello@feng.is",
+  "website": "https://github.com/fengchang/readeck-cloudron",
+  "version": "0.1.0",
+  "description": "file://README.md",
+  "changelog": "file://CHANGELOG",
+  "icon": "file://logo.png",
+  "tags": [
+    "bookmarks",
+    "read-later",
+    "archiving",
+    "productivity",
+    "reading"
+  ],
+  "httpPort": 8000,
+  "healthCheckPath": "/login",
+  "memoryLimit": 536870912,
+  "minBoxVersion": "8.0.0",
+  "addons": {
+    "localstorage": {},
+    "sendmail": {}
+  },
+  "postInstallMessage": "Readeck is ready.\n\nLog in with:\n\n* Username: **admin**\n* Password: **changeme**\n\n**Change this password immediately** under Profile -> Password.\n\nReadeck has no OIDC or LDAP support upstream, so Cloudron SSO does not apply here and this app uses Readeck's own user management. Enable multi-factor authentication under Profile for stronger protection, and add any further users under Administration -> Users.\n\nPassword recovery and share-by-email are wired to Cloudron's mail service."
+}

@@ -1,0 +1,4 @@
+[0.1.0]
+* Initial package of Readeck 0.22.3
+* Article extraction, full-text search, labels, collections and annotations
+* Password recovery and share-by-email via Cloudron's mail service
