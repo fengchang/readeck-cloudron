@@ -22,10 +22,12 @@
   "httpPort": 8000,
   "healthCheckPath": "/login",
   "memoryLimit": 536870912,
-  "minBoxVersion": "8.0.0",
+  "minBoxVersion": "9.1.0",
   "addons": {
     "localstorage": {},
     "sendmail": {}
   },
-  "postInstallMessage": "Readeck is ready.\n\nLog in with:\n\n* Username: **admin**\n* Password: **changeme**\n\n**Change this password immediately** under Profile -> Password.\n\nReadeck has no OIDC or LDAP support upstream, so Cloudron SSO does not apply here and this app uses Readeck's own user management. Enable multi-factor authentication under Profile for stronger protection, and add any further users under Administration -> Users.\n\nPassword recovery and share-by-email are wired to Cloudron's mail service."
+  "postInstallMessage": "Readeck is ready.\n\nLog in with:\n\n* Username: **admin**\n* Password: **changeme**\n\n**Change this password immediately** under Profile -> Password.\n\nReadeck has no OIDC or LDAP support upstream, so Cloudron SSO does not apply here and this app uses Readeck's own user management. Enable multi-factor authentication under Profile for stronger protection, and add any further users under Administration -> Users.\n\nPassword recovery and share-by-email are wired to Cloudron's mail service.",
+  "iconUrl": "https://raw.githubusercontent.com/fengchang/readeck-cloudron/main/logo.png",
+  "mediaLinks": ["https://raw.githubusercontent.com/fengchang/readeck-cloudron/main/logo.png"]
 }
