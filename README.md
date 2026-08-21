@@ -61,6 +61,54 @@ configured, that option disappears from the UI and the route returns 403.
 
 ---
 
+## Developer
+
+Releasing a new version.
+
+### 1. Bump the versions
+
+* `Dockerfile` — the `FROM codeberg.org/readeck/readeck:<tag>` tag, and
+  `upstreamVersion` in `CloudronManifest.json`. Never `:latest`.
+* `version` in `CloudronManifest.json` — must be higher than anything already in
+  `CloudronVersions.json`.
+* `CHANGELOG` — add a block at the top. It is shown as the update description in
+  the app store.
+
+### 2. Build and push the image
+
+Runs on the remote build service, so architecture does not matter. The
+repository is remembered after the first run.
+
+```sh
+cloudron build --repository ghcr.io/fengchang/readeck-cloudron
+cloudron build info
+```
+
+### 3. Add the version
+
+Appends an entry to `CloudronVersions.json` from the manifest and the current build.
+
+```sh
+cloudron versions add --state published
+cloudron versions verify
+```
+
+Use `--state testing` to stage without releasing, then
+`cloudron versions update --version <version> --state published`.
+Withdraw with `cloudron versions revoke --version <version>`.
+
+### 4. Commit
+
+Last, so the generated `CloudronVersions.json` is included.
+
+```sh
+git add -A
+git commit -m "Update Readeck to <upstream version>"
+git push
+```
+
+---
+
 ## Licence
 
 Readeck is free software under the AGPL-3.0. This Cloudron package is an unofficial

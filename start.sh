@@ -64,7 +64,7 @@ fi
 # section names. Each one comes from an explicit `env:` struct tag in the Readeck
 # binary, and several disagree with their section. Guessing yields a variable that
 # is silently ignored — no warning, no startup error, the setting just never
-# applies. Verified against 0.22.3:
+# applies. The mapping:
 #
 #   [main]     -> no prefix at all   READECK_LOG_LEVEL, READECK_SECRET_KEY,
 #                                    READECK_DATA_DIRECTORY, READECK_LOG_FORMAT
@@ -77,8 +77,8 @@ fi
 #                                    (READECK_EMAIL_* is silently ignored)
 #   [database] -> DATABASE_ prefix   READECK_DATABASE_SOURCE
 #
-# To confirm a name against a new Readeck version, extract the tags from the
-# binary rather than trusting the docs:
+# On every Readeck upgrade, re-extract the tags from the binary rather than
+# trusting the docs:
 #   strings /app/code/readeck | grep -o 'env:"[A-Z_,a-z]*"' | sort -u
 # ---------------------------------------------------------------------------
 
@@ -95,9 +95,9 @@ export READECK_LOG_FORMAT=text
 # value captured at install time is the classic silent breakage for this class of
 # package.
 #
-# Testing against 0.22.3 found allowed_hosts is not actually enforced: with it set
-# both here and directly in config.toml, a request carrying a completely unrelated
-# Host header still returned 200 and completed a login POST. So this is insurance
+# Testing found allowed_hosts is not actually enforced: with it set both here and
+# directly in config.toml, a request carrying a completely unrelated Host header
+# still returned 200 and completed a login POST. So this is insurance
 # rather than a load-bearing setting — it costs nothing and makes the package
 # correct the day upstream starts enforcing it. Do not rely on it for security.
 export READECK_ALLOWED_HOSTS="${CLOUDRON_APP_DOMAIN}"
