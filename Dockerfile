@@ -1,4 +1,4 @@
-FROM codeberg.org/readeck/readeck:0.23.4 AS upstream
+FROM codeberg.org/readeck/readeck:0.23.5 AS upstream
 
 # amd64 only. Upstream Readeck publishes linux/amd64 and linux/arm64/v8, but
 # cloudron/base:5.0.0 is a single-arch amd64 image with no manifest list, so there
